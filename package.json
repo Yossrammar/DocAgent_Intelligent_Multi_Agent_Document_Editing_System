@@ -1,0 +1,37 @@
+{
+  "name": "docpulse-ai",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.12.0 <23 || >=24.0.0"
+  },
+  "scripts": {
+    "setup": "npm install",
+    "dev": "node scripts/dev.mjs",
+    "start": "npm run dev",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "eslint backend/src frontend/src scripts --max-warnings=0",
+    "verify:live": "node scripts/verify-live.mjs",
+    "verify:documents": "tsx backend/test/e2e/verify-documents.ts",
+    "samples": "tsx backend/test/fixtures/write-samples.ts",
+    "check:documents-ui": "node scripts/check-documents-ui.mjs",
+    "verify:analysis": "tsx backend/test/e2e/verify-analysis.ts",
+    "check:analysis-ui": "node scripts/check-analysis-ui.mjs",
+    "verify:twin": "tsx backend/test/e2e/verify-twin.ts",
+    "check:twin-ui": "node scripts/check-twin-ui.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "~5.9.3",
+    "eslint": "^9.39.1",
+    "typescript-eslint": "^8.48.0",
+    "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.57.0"
+  }
+}

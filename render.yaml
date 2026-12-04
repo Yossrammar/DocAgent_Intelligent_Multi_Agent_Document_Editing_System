@@ -1,0 +1,62 @@
+services:
+  - type: web
+    runtime: node
+    name: docpulse-ai-api
+    plan: free
+    buildCommand: npm ci && npm run build --workspace backend
+    startCommand: npm run start --workspace backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: CORS_ORIGIN
+        value: https://docpulse-ai-yobc.onrender.com
+      - key: AI_FREE_ONLY
+        value: "true"
+      - key: GEMINI_FREE_ACCOUNT_CONFIRMED
+        value: "true"
+      - key: GROQ_FREE_ACCOUNT_CONFIRMED
+        value: "true"
+      - key: TAVILY_FREE_ACCOUNT_CONFIRMED
+        value: "true"
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: OPENROUTER_MODEL
+        value: openrouter/free
+      - key: AI_DAILY_REQUEST_LIMIT
+        value: "20"
+      - key: TAVILY_MONTHLY_CREDIT_LIMIT
+        value: "1000"
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+  - type: web
+    runtime: static
+    name: docpulse-ai
+    buildCommand: npm ci && npm run build --workspace frontend && node scripts/write-public-config.mjs
+    staticPublishPath: frontend/dist/docpulse/browser
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: PUBLIC_API_URL
+        value: https://docpulse-ai-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://docpulse-ai-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html

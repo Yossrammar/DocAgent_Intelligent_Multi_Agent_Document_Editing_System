@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.angular/
+.cache/
+backend/.data/
+*.log
+coverage/
+scripts/env-original.sha256
+playwright-report/
+test-results/

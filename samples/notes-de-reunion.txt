@@ -1,0 +1,9 @@
+Rapport de test
+
+Ce document contient plusieurs paragraphes en français. Il sert à vérifier
+l'extraction du texte brut et le découpage en paragraphes.
+
+- premier point
+- second point
+
+The final paragraph is written in English to test bilingual content.
